@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENG 103 Tracker – English for Job Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --card: #ffffff;
+      --navy: #1a2744;
+      --navy-light: #253563;
+      --amber: #e8a535;
+      --amber-light: #fdf3dc;
+      --green: #2a9d5c;
+      --green-light: #e8f7ef;
+      --red: #d94f3d;
+      --red-light: #fcecea;
+      --blue: #3a74c8;
+      --blue-light: #eaf0fb;
+      --text: #1a2744;
+      --text-muted: #7a8299;
+      --border: #e5e1d8;
+      --shadow: 0 2px 16px rgba(26,39,68,.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px 40px 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header .title-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      letter-spacing: -.5px;
+      line-height: 1.2;
+    }
+    header .title-block p {
+      font-size: .82rem;
+      color: #a8b4d0;
+      margin-top: 4px;
+      font-weight: 300;
+    }
+    .header-score {
+      text-align: right;
+    }
+    .header-score .big-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--amber);
+    }
+    .header-score .big-score span { font-size: 1.4rem; color: #a8b4d0; }
+    .header-score .grade-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 14px;
+      border-radius: 99px;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .5px;
+      background: var(--amber);
+      color: var(--navy);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    section { margin-bottom: 36px; }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    section h2::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── TOTAL PROGRESS BAR ── */
+    .total-bar-wrap {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .total-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .total-bar-label strong { color: var(--navy); font-size: .95rem; }
+    .bar-track {
+      background: var(--border);
+      border-radius: 99px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+    .bar-fill.amber { background: linear-gradient(90deg, var(--amber), #f0c060); }
+    .bar-fill.green { background: linear-gradient(90deg, var(--green), #4db87a); }
+
+    /* ── SCORE CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--border);
+      transition: box-shadow .2s;
+    }
+    .card:hover { box-shadow: 0 4px 24px rgba(26,39,68,.13); }
+    .card.accent-amber { border-top-color: var(--amber); }
+    .card.accent-green  { border-top-color: var(--green); }
+    .card.accent-blue   { border-top-color: var(--blue); }
+    .card.accent-red    { border-top-color: var(--red); }
+    .card.accent-navy   { border-top-color: var(--navy); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .card-header .label {
+      font-weight: 600;
+      font-size: .88rem;
+      line-height: 1.35;
+      color: var(--navy);
+      max-width: 170px;
+    }
+    .card-header .max-badge {
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .score-row label {
+      font-size: .78rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .score-input {
+      width: 64px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-align: center;
+      background: var(--bg);
+      transition: border-color .2s;
+      -moz-appearance: textfield;
+    }
+    .score-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #fff;
+    }
+    .score-input::-webkit-outer-spin-button,
+    .score-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    .card-bar-wrap { margin-top: 12px; }
+    .card-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .card-bar-label .earned { font-weight: 600; color: var(--navy); }
+
+    /* ── EXAM CARD ── */
+    .exam-note {
+      font-size: .78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+      background: var(--blue-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    /* ── WEEKLY TIMELINE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .week-row {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 90px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      transition: box-shadow .2s;
+    }
+    .week-row:hover { box-shadow: 0 4px 20px rgba(26,39,68,.11); }
+    .week-row.current { border-left: 3px solid var(--amber); }
+    .week-row.done { opacity: .7; }
+    .week-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .week-num small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .week-content .dates {
+      font-size: .72rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .week-content .unit-title {
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--navy);
+    }
+    .week-content .deliverable {
+      font-size: .75rem;
+      color: var(--amber);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .week-status {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .status-check {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      font-size: .9rem;
+      background: var(--bg);
+      color: transparent;
+    }
+    .status-check.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .status-tag {
+      font-size: .68rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .status-tag.current { background: var(--amber-light); color: #9a6200; }
+    .status-tag.upcoming { background: var(--blue-light); color: var(--blue); }
+    .status-tag.done { background: var(--green-light); color: var(--green); }
+    .status-tag.exam { background: var(--red-light); color: var(--red); }
+
+    /* ── NOTES ── */
+    .notes-area {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      color: var(--navy);
+      padding: 12px 14px;
+      background: var(--bg);
+      resize: vertical;
+      min-height: 100px;
+      transition: border-color .2s;
+      line-height: 1.6;
+    }
+    textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+
+    /* ── SAVE BANNER ── */
+    .save-banner {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .3s;
+      pointer-events: none;
+    }
+    .save-banner.show { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header { padding: 20px 20px 18px; }
+      main { padding: 20px 14px 50px; }
+      .week-row { grid-template-columns: 70px 1fr auto; }
+      .header-score .big-score { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="title-block">
+    <h1>English for Job Opportunities</h1>
+    <p>01355103 · Faculty of Humanities · Summer 2026 · Kasetsart University</p>
+  </div>
+  <div class="header-score">
+    <div class="big-score" id="totalDisplay">0<span>/100</span></div>
+    <div class="grade-pill" id="gradeDisplay">–</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- OVERALL PROGRESS -->
+  <div class="total-bar-wrap">
+    <div class="total-bar-label">
+      <span>คะแนนรวมที่บันทึกแล้ว</span>
+      <strong id="totalBarLabel">0 / 100 pts</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="totalBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- SCORES -->
+  <section>
+    <h2>📊 คะแนนแต่ละหมวด</h2>
+    <div class="cards-grid">
+
+      <!-- 8.1 Class Participation -->
+      <div class="card accent-blue">
+        <div class="card-header">
+          <div class="label">Class Participation &amp; Homework</div>
+          <div class="max-badge">5 pts</div>
+        </div>
+        <div class="score-row">
+          <label>คะแนนที่ได้</label>
+          <input class="score-input" type="number" id="s1" min="0" max="5" step="0.5" placeholder="0" data-max="5" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s1p">0 / 5</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill blue" id="s1bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 8.2 Online Exercises -->
+      <div class="card accent-blue">
+        <div class="card-header">
+          <div class="label">Online Exercises (SPARK Platform)</div>
+          <div class="max-badge">5 pts</div>
+        </div>
+        <div class="score-row">
+          <label>% Correct Answers (max 2.5)</label>
+          <input class="score-input" type="number" id="s2a" min="0" max="2.5" step="0.5" placeholder="0" data-max="2.5" />
+        </div>
+        <div class="score-row">
+          <label>% Completed Tasks (max 2.5)</label>
+          <input class="score-input" type="number" id="s2b" min="0" max="2.5" step="0.5" placeholder="0" data-max="2.5" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s2p">0 / 5</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill blue" id="s2bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 8.3 You're Hired -->
+      <div class="card accent-amber">
+        <div class="card-header">
+          <div class="label">"You're Hired!" Project</div>
+          <div class="max-badge">25 pts</div>
+        </div>
+        <div class="score-row">
+          <label>CV / Resume (max 10)</label>
+          <input class="score-input" type="number" id="s3a" min="0" max="10" step="0.5" placeholder="0" data-max="10" />
+        </div>
+        <div class="score-row">
+          <label>Job Interview (max 15)</label>
+          <input class="score-input" type="number" id="s3b" min="0" max="15" step="0.5" placeholder="0" data-max="15" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s3p">0 / 25</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill amber" id="s3bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 8.4 Podcast -->
+      <div class="card accent-green">
+        <div class="card-header">
+          <div class="label">"Career Talk" Podcast Project</div>
+          <div class="max-badge">10 pts</div>
+        </div>
+        <div class="score-row">
+          <label>คะแนนที่ได้</label>
+          <input class="score-input" type="number" id="s4" min="0" max="10" step="0.5" placeholder="0" data-max="10" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s4p">0 / 10</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill green" id="s4bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 8.5 Group Presentation -->
+      <div class="card accent-green">
+        <div class="card-header">
+          <div class="label">Group Presentation</div>
+          <div class="max-badge">15 pts</div>
+        </div>
+        <div class="score-row">
+          <label>คะแนนที่ได้</label>
+          <input class="score-input" type="number" id="s5" min="0" max="15" step="0.5" placeholder="0" data-max="15" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s5p">0 / 15</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill green" id="s5bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- 8.6 Final Exam -->
+      <div class="card accent-red">
+        <div class="card-header">
+          <div class="label">Final Examination</div>
+          <div class="max-badge">40 pts</div>
+        </div>
+        <div class="score-row">
+          <label>คะแนนที่ได้</label>
+          <input class="score-input" type="number" id="s6" min="0" max="40" step="0.5" placeholder="0" data-max="40" />
+        </div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-label">
+            <span>0</span><span class="earned" id="s6p">0 / 40</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="s6bar" style="width:0%"></div></div>
+        </div>
+        <div class="exam-note">📅 สอบ: จันทร์ 1 มิ.ย. 2569 (TBA) · ต้องได้ ≥ 50% รวมถึงผ่านเกณฑ์</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WEEKLY SCHEDULE -->
+  <section>
+    <h2>📅 ตารางเรียน 7 สัปดาห์</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- NOTES -->
+  <section>
+    <h2>📝 โน้ตส่วนตัว</h2>
+    <div class="notes-area">
+      <textarea id="notes" placeholder="จดโน้ต todo งานกลุ่ม หรืออะไรก็ได้ที่อยากจำ…"></textarea>
+    </div>
+  </section>
+
+</main>
+
+<!-- SAVE BANNER -->
+<div class="save-banner" id="saveBanner">✓ บันทึกแล้ว</div>
+
+<script>
+  /* ── DATA ── */
+  const WEEKS = [
+    { num:1, dates:'20–24 เม.ย. 2569', unit:'Unit 1: Getting Hired', deliverable:'', tag:'done' },
+    { num:2, dates:'27 เม.ย. – 1 พ.ค. 2569', unit:'Unit 2: On the Job', deliverable:'', tag:'current' },
+    { num:3, dates:'4–8 พ.ค. 2569', unit:'Unit 3: Balancing Your Life', deliverable:'"You\'re Hired!" Project', tag:'upcoming' },
+    { num:4, dates:'11–15 พ.ค. 2569', unit:'Unit 3 (ต่อ) · Balancing Your Life', deliverable:'"You\'re Hired!" Project (ต่อ)', tag:'upcoming' },
+    { num:5, dates:'18–22 พ.ค. 2569', unit:'Unit 4: Personal Finance', deliverable:'"Career Talk" Podcast Project', tag:'upcoming' },
+    { num:6, dates:'25–29 พ.ค. 2569', unit:'Unit 5: At Your Service', deliverable:'Group Presentation', tag:'upcoming' },
+    { num:7, dates:'31 พ.ค. – 1 มิ.ย. 2569', unit:'FINAL EXAMINATION', deliverable:'จันทร์ 1 มิ.ย. 2569', tag:'exam' },
+  ];
+
+  /* ── GRADE SCALE (norm-referenced, standard estimate) ── */
+  function calcGrade(score) {
+    if (score >= 80) return 'A';
+    if (score >= 75) return 'B+';
+    if (score >= 70) return 'B';
+    if (score >= 65) return 'C+';
+    if (score >= 60) return 'C';
+    if (score >= 55) return 'D+';
+    if (score >= 50) return 'D';
+    return 'F';
+  }
+
+  /* ── RENDER TIMELINE ── */
+  const tl = document.getElementById('timeline');
+  WEEKS.forEach((w, i) => {
+    const row = document.createElement('div');
+    row.className = `week-row ${w.tag === 'current' ? 'current' : w.tag === 'done' ? 'done' : ''}`;
+    row.innerHTML = `
+      <div class="week-num">Week ${w.num}<small>${w.tag === 'exam' ? 'สอบ' : 'สัปดาห์'}</small></div>
+      <div class="week-content">
+        <div class="dates">${w.dates}</div>
+        <div class="unit-title">${w.unit}</div>
+        ${w.deliverable ? `<div class="deliverable">📌 ${w.deliverable}</div>` : ''}
+      </div>
+      <div class="week-status">
+        <div class="status-check ${w.tag === 'done' ? 'checked' : ''}" id="chk${i}" onclick="toggleCheck(${i})">✓</div>
+        <span class="status-tag ${w.tag}">${
+          w.tag === 'current'  ? 'กำลังเรียน' :
+          w.tag === 'done'     ? 'เสร็จแล้ว' :
+          w.tag === 'exam'     ? 'สอบ' : 'ยังไม่ถึง'
+        }</span>
+      </div>
+    `;
+    tl.appendChild(row);
+  });
+
+  /* ── RECALCULATE ── */
+  function val(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+  function recalc() {
+    const s1  = Math.min(val('s1'),  5);
+    const s2  = Math.min(val('s2a') + val('s2b'), 5);
+    const s3  = Math.min(val('s3a') + val('s3b'), 25);
+    const s4  = Math.min(val('s4'),  10);
+    const s5  = Math.min(val('s5'),  15);
+    const s6  = Math.min(val('s6'),  40);
+    const total = s1 + s2 + s3 + s4 + s5 + s6;
+
+    // header
+    document.getElementById('totalDisplay').innerHTML = `${total.toFixed(1)}<span>/100</span>`;
+    document.getElementById('gradeDisplay').textContent = calcGrade(total);
+
+    // total bar
+    const pct = (total / 100) * 100;
+    document.getElementById('totalBar').style.width = pct + '%';
+    document.getElementById('totalBarLabel').textContent = `${total.toFixed(1)} / 100 pts`;
+
+    // card bars
+    updateBar('s1', s1, 5, 'blue');
+    updateBar('s2', s2, 5, 'blue');
+    updateBar('s3', s3, 25, 'amber');
+    updateBar('s4', s4, 10, 'green');
+    updateBar('s5', s5, 15, 'green');
+    updateBar('s6', s6, 40);
+
+    save();
+  }
+
+  function updateBar(id, earned, max, colorClass) {
+    const pct = Math.min((earned / max) * 100, 100);
+    document.getElementById(id + 'bar').style.width = pct + '%';
+    if (colorClass) document.getElementById(id + 'bar').className = `bar-fill ${colorClass}`;
+    document.getElementById(id + 'p').textContent = `${earned.toFixed(1)} / ${max}`;
+  }
+
+  /* ── TOGGLE WEEK CHECK ── */
+  function toggleCheck(i) {
+    const el = document.getElementById('chk' + i);
+    el.classList.toggle('checked');
+    saveChecks();
+  }
+
+  /* ── SAVE / LOAD ── */
+  let saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const data = {
+        s1: document.getElementById('s1').value,
+        s2a: document.getElementById('s2a').value,
+        s2b: document.getElementById('s2b').value,
+        s3a: document.getElementById('s3a').value,
+        s3b: document.getElementById('s3b').value,
+        s4: document.getElementById('s4').value,
+        s5: document.getElementById('s5').value,
+        s6: document.getElementById('s6').value,
+        notes: document.getElementById('notes').value,
+      };
+      localStorage.setItem('eng103', JSON.stringify(data));
+      showBanner();
+    }, 600);
+  }
+
+  function saveChecks() {
+    const checks = WEEKS.map((_, i) => document.getElementById('chk' + i).classList.contains('checked'));
+    localStorage.setItem('eng103checks', JSON.stringify(checks));
+  }
+
+  function showBanner() {
+    const b = document.getElementById('saveBanner');
+    b.classList.add('show');
+    setTimeout(() => b.classList.remove('show'), 1800);
+  }
+
+  function load() {
+    const raw = localStorage.getItem('eng103');
+    if (raw) {
+      const d = JSON.parse(raw);
+      ['s1','s2a','s2b','s3a','s3b','s4','s5','s6'].forEach(k => {
+        if (d[k] !== undefined) document.getElementById(k).value = d[k];
+      });
+      if (d.notes) document.getElementById('notes').value = d.notes;
+    }
+    const chksRaw = localStorage.getItem('eng103checks');
+    if (chksRaw) {
+      JSON.parse(chksRaw).forEach((v, i) => {
+        if (v) document.getElementById('chk' + i).classList.add('checked');
+        else    document.getElementById('chk' + i).classList.remove('checked');
+      });
+    }
+    recalc();
+  }
+
+  /* ── EVENTS ── */
+  ['s1','s2a','s2b','s3a','s3b','s4','s5','s6'].forEach(id => {
+    document.getElementById(id).addEventListener('input', recalc);
+  });
+  document.getElementById('notes').addEventListener('input', save);
+
+  load();
+</script>
+</body>
+</html>
